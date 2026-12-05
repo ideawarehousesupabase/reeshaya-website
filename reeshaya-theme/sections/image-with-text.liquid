@@ -1,0 +1,121 @@
+{%- liquid
+  assign has_second = false
+  if section.settings.image_2 != blank
+    assign has_second = true
+  endif
+-%}
+<section class="section scheme-{{ section.settings.color_scheme }}{% if section.settings.pattern %} pattern-bg{% endif %}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="iwt{% if section.settings.media_position == 'right' %} iwt--media-right{% endif %}">
+      <div class="iwt__visual reveal{% unless has_second %} iwt__visual--single{% endunless %}">
+        <div class="media shape-{{ section.settings.shape }}">
+          {%- if section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '400,600,800,1000,1200', sizes: '(min-width: 990px) 45vw, 92vw', loading: 'lazy' }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        {%- if has_second -%}
+          <div class="iwt__second">
+            <div class="media">
+              {{ section.settings.image_2 | image_url: width: 600 | image_tag: widths: '300,450,600', sizes: '(min-width: 990px) 20vw, 40vw', loading: 'lazy' }}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.show_motif -%}{%- render 'motif', type: 'rosette' -%}{%- endif -%}
+      </div>
+
+      <div class="iwt__content reveal">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h2">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="iwt__text rte">{{ section.settings.text }}</div>{%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ol class="steps" role="list">
+            {%- for block in section.blocks -%}
+              <li class="step" {{ block.shopify_attributes }}>
+                <span class="step__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                <div>
+                  <p class="step__title">{{ block.settings.title }}</p>
+                  <p class="step__text">{{ block.settings.text }}</p>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn{% if section.settings.button_style == 'outline' %} btn--outline{% endif %}">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_2", "label": "Small overlapping image", "info": "Optional detail shot, e.g. a printing block." },
+    {
+      "type": "select", "id": "shape", "label": "Main image shape",
+      "options": [
+        { "value": "arch", "label": "Arch" },
+        { "value": "mehrab", "label": "Mehrab (pointed arch)" },
+        { "value": "rounded", "label": "Soft rectangle" }
+      ],
+      "default": "arch"
+    },
+    {
+      "type": "select", "id": "media_position", "label": "Image position (desktop)",
+      "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }],
+      "default": "left"
+    },
+    { "type": "checkbox", "id": "show_motif", "label": "Show block-print motif", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The craft" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Every print, <em>pressed by hand</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Hand block printing is a centuries-old craft from Rajasthan. Artisans carve motifs into wooden blocks, then stamp them onto cotton one impression at a time. The tiny irregularities you'll spot are proof of the human hand — no two pieces are ever quite the same.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    {
+      "type": "select", "id": "button_style", "label": "Button style",
+      "options": [{ "value": "solid", "label": "Solid" }, { "value": "outline", "label": "Outline" }],
+      "default": "outline"
+    },
+    { "type": "checkbox", "id": "pattern", "label": "Subtle block-print pattern background", "default": false },
+    {
+      "type": "select", "id": "color_scheme", "label": "Colour scheme",
+      "options": [
+        { "value": "ivory", "label": "Ivory" }, { "value": "sand", "label": "Beige" }, { "value": "brown", "label": "Deep brown" },
+        { "value": "terracotta", "label": "Terracotta" }, { "value": "olive", "label": "Olive" }
+      ],
+      "default": "sand"
+    },
+    { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Carved" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Motifs hand-carved into seasoned teak blocks." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Carved", "text": "Motifs hand-carved into seasoned wooden blocks." } },
+        { "type": "step", "settings": { "title": "Stamped", "text": "Pressed onto cotton, one impression at a time." } },
+        { "type": "step", "settings": { "title": "Sun-dried", "text": "Colours set slowly under the Rajasthan sun." } },
+        { "type": "step", "settings": { "title": "Stitched", "text": "Cut and finished into easy everyday silhouettes." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
