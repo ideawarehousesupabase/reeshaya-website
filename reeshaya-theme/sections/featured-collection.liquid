@@ -9,7 +9,7 @@
     assign link_url = c.url
   endif
 -%}
-<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+<section{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %} class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
   {%- if section.settings.layout == 'editorial' -%}
     <div class="container">
       <div class="editorial{% if section.settings.feature_position == 'right' %} editorial--flip{% endif %}">
@@ -81,7 +81,7 @@
         {%- endfor -%}
       {%- else -%}
         {%- for i in (1..4) -%}
-          {%- render 'product-card', product: blank, index: i -%}
+          {%- render 'product-card', product: blank, index: i, ph_label: section.settings.empty_label -%}
         {%- endfor -%}
       {%- endif -%}
 
@@ -138,6 +138,8 @@
       "default": "left"
     },
     { "type": "checkbox", "id": "show_view_all", "label": "Show \"View all\" link", "default": true },
+    { "type": "text", "id": "empty_label", "label": "Label on empty cards", "info": "Shown on placeholder cards while the collection has no products, e.g. Coming soon. Leave empty for the standard placeholders." },
+    { "type": "text", "id": "anchor", "label": "Anchor name", "info": "Optional. Lets links jump here, e.g. fabrics → link to #fabrics." },
     {
       "type": "select", "id": "color_scheme", "label": "Colour scheme",
       "options": [

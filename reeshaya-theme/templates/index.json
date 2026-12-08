@@ -109,7 +109,8 @@
           "settings": {
             "collection": "kurtis",
             "title": "Kurtas",
-            "badge": "Signature"
+            "badge": "Signature",
+            "image_asset": "category-kurtas.jpg"
           }
         },
         "c2": {
@@ -209,29 +210,14 @@
         "color_scheme": "sand",
         "padding_top": 96,
         "padding_bottom": 96,
-        "image_asset": "craft-dabu.jpg",
-        "image_alt": "Woman wearing an indigo hand block Dabu print kurta set",
-        "image_focus": 20,
+        "image_asset": "craft-kurta.jpg",
+        "image_alt": "Smiling woman in a white sleeveless kurta hand block printed with indigo motifs",
+        "image_focus": 50,
         "image_2_asset": "craft-block.jpg",
         "image_2_alt": "Artisan pressing a carved wooden block onto cotton fabric",
         "frame": true,
         "frame_color": "#3E2519",
         "frame_width": 12
-      }
-    },
-    "bestsellers": {
-      "type": "featured-collection",
-      "settings": {
-        "eyebrow": "Most loved",
-        "heading": "Best <em>sellers</em>",
-        "collection": "best-sellers",
-        "limit": 8,
-        "layout": "carousel",
-        "heading_align": "left",
-        "show_view_all": true,
-        "color_scheme": "brown",
-        "padding_top": 88,
-        "padding_bottom": 88
       }
     },
     "statement": {
@@ -253,7 +239,7 @@
       "type": "newsletter",
       "settings": {
         "heading": "Join the <em>Reeshaya</em> circle",
-        "text": "<p>Be first to see new prints and restocks — plus 5% off your first order.</p>",
+        "text": "<p>Be first to see new prints and restocks — plus 10% off your first order.</p>",
         "pattern": true,
         "color_scheme": "ivory",
         "padding_top": 96,
@@ -270,7 +256,8 @@
             "origin": "Resist-dyed handloom",
             "image_asset": "print-ikkat.jpg",
             "color": "#3A2E3F",
-            "search_term": "ikkat"
+            "search_term": "ikkat",
+            "collection": "ikkat"
           }
         },
         "p2": {
@@ -280,7 +267,8 @@
             "origin": "Pen-drawn heritage",
             "image_asset": "print-kalamkari.jpg",
             "color": "#B08236",
-            "search_term": "kalamkari"
+            "search_term": "kalamkari",
+            "collection": "kalamkari"
           }
         },
         "p3": {
@@ -290,7 +278,8 @@
             "origin": "Natural dyes · hand block",
             "image_asset": "print-bagru.jpg",
             "color": "#9C4A2F",
-            "search_term": "bagru"
+            "search_term": "bagru",
+            "collection": "bagru"
           }
         },
         "p4": {
@@ -300,7 +289,8 @@
             "origin": "Mud-resist · indigo",
             "image_asset": "print-dabu.jpg",
             "color": "#2F3E5C",
-            "search_term": "dabu"
+            "search_term": "dabu",
+            "collection": "dabu"
           }
         },
         "p5": {
@@ -310,7 +300,8 @@
             "origin": "Botanical motifs",
             "image_asset": "print-vanaspati.jpg",
             "color": "#6E7B5B",
-            "search_term": "vansapti"
+            "search_term": "vansapti",
+            "collection": "vanaspati"
           }
         }
       },
@@ -325,9 +316,10 @@
         "eyebrow": "Rooted in craft",
         "heading": "Shop by <em>print</em>",
         "text": "Every technique carries a story — find the one that speaks to you.",
+        "custom_note": "Love a fabric? Buy it by the metre and get any style custom-made in the print of your choice.",
         "color_scheme": "ivory",
         "padding_top": 24,
-        "padding_bottom": 72
+        "padding_bottom": 32
       }
     }
   },
@@ -336,7 +328,6 @@
     "categories",
     "prints",
     "craft",
-    "bestsellers",
     "statement",
     "promises",
     "newsletter"

@@ -114,6 +114,8 @@
             <div class="media hero__main shape-{{ block.settings.shape }}">
               {%- if block.settings.image != blank -%}
                 {{ block.settings.image | image_url: width: 1400 | image_tag: widths: '400,600,800,1000,1200,1400', sizes: '(min-width: 990px) 500px, 70vw', loading: img_loading, fetchpriority: img_priority }}
+              {%- elsif block.settings.image_asset != blank -%}
+                <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.image_alt | default: 'Woman wearing a hand block printed Reeshaya dress' | escape }}" width="1120" height="1400" loading="{{ img_loading }}" fetchpriority="{{ img_priority }}">
               {%- elsif section.settings.default_photos -%}
                 <img src="{{ 'hero-reeshaya.jpg' | asset_url }}" alt="Woman wearing a hand block printed Reeshaya top" width="1024" height="1536" loading="{{ img_loading }}" fetchpriority="{{ img_priority }}">
               {%- else -%}
@@ -127,7 +129,7 @@
                 </div>
                 {%- if block.settings.detail_caption != blank -%}<span class="hero__detail-cap">{{ block.settings.detail_caption }}</span>{%- endif -%}
               </div>
-            {%- elsif section.settings.default_photos and block.settings.image == blank -%}
+            {%- elsif section.settings.default_photos and block.settings.image == blank and block.settings.image_asset == blank -%}
               <div class="hero__detail">
                 <div class="media shape-circle">
                   <img src="{{ 'hero-detail.jpg' | asset_url }}" alt="Close-up of the hand block print" width="640" height="640" loading="lazy">
@@ -245,6 +247,8 @@
       "name": "Slide",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait 4:5 for split layout; landscape 16:9 for full width." },
+        { "type": "text", "id": "image_asset", "label": "Bundled photo file (split layout)", "info": "Theme asset used when no image is chosen, e.g. about-hero.jpg." },
+        { "type": "text", "id": "image_alt", "label": "Bundled photo description" },
         { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (full-width layout)" },
         { "type": "image_picker", "id": "image_2", "label": "Detail inset (split)", "info": "Small circular close-up, e.g. the print or embroidery." },
         { "type": "text", "id": "detail_caption", "label": "Detail caption", "default": "The print, up close" },

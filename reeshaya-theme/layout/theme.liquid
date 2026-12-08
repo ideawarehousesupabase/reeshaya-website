@@ -66,6 +66,12 @@
     {% sections 'header-group' %}
 
     <main id="MainContent" class="main" role="main" tabindex="-1">
+      {%- unless template.name == 'index' -%}
+        {%- comment -%} Back button on every page except the homepage (theme.js → data-back) {%- endcomment -%}
+        <div class="container backbar">
+          <a href="{{ routes.root_url }}" class="back-btn" data-back>{% render 'icon', icon: 'chevron-left' %}<span>Back</span></a>
+        </div>
+      {%- endunless -%}
       {{ content_for_layout }}
     </main>
 

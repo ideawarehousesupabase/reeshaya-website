@@ -17,12 +17,12 @@ const MENUS = {
   'main-menu': [
     L('New in', '/collections/trending-now'),
     L('Kurtas', '/collections/kurtis', [L('Short kurti', '/collections/short-kurti'), L('Long kurti', '/collections/long-kurti'), L('Dupatta sets', '/collections/dupatta-set')]),
-    L('Dresses', '/collections/dresses', [L('Mini dresses', '/collections/minis'), L('Maxi dresses', '/collections/maxis')]),
+    L('Dresses', '/collections/dresses'),
     L('Co-ord sets', '/collections/co-ord-sets'),
-    L('Tops', '/collections/tops', [L('Crop tops', '/collections/crop-tops'), L('Shirts', '/collections/shirts'), L('Shrugs', '/collections/shrug')]),
+    L('Tops', '/collections/tops', [L('Short tops', '/collections/short-tops'), L('Shirts', '/collections/shirts')]),
     L('Bottoms', '/collections/skirts', [L('Long skirts', '/collections/long-skirts'), L('Short skirts', '/collections/short-skirts'), L('Palazzos', '/collections/palazzos')]),
     L('Our story', '/pages/about-us'),
-    L('Sale', '/collections/sale')
+    L('Blouses', '/collections/blouses')
   ],
   footer: [L('Track your order', '/pages/track-order'), L('FAQs', '/pages/faq'), L('Shipping policy', '/policies/shipping-policy'), L('Returns & exchanges', '/policies/refund-policy'), L('Contact us', '/pages/contact'), L('About us', '/pages/about-us')]
 };
@@ -37,7 +37,7 @@ function menusFor(pathname) {
 
 /* ---------------------------------------------------------------- cart (in memory) */
 const cartState = { lines: [], note: '', discount: null };
-const DISCOUNTS = { FIRST5: 5 };
+const DISCOUNTS = { FIRST10: 10 };
 function cartObject() {
   const items = cartState.lines.map((l, i) => {
     const { product: p, variant: v } = C.byVariant[l.variantId];
@@ -84,7 +84,7 @@ function route(url) {
   if ((m = p.match(/^\/collections\/([^/]+)$/))) {
     const collection = C.collectionForRequest(m[1], url.pathname, q);
     if (!collection) return notFound();
-    return { template: 'collection', pageType: 'collection', title: collection.title, extra: { collection, current_tags: null } };
+    return { template: collection.template_suffix ? `collection.${collection.template_suffix}` : 'collection', pageType: 'collection', title: collection.title, extra: { collection, current_tags: null } };
   }
   if (p === '/cart') return { template: 'cart', pageType: 'cart', title: 'Your bag' };
   if (p === '/search') {
@@ -115,7 +115,7 @@ function samplePhotos(tpl, t) {
     if (s.lookbook) { const pics = C.products.slice(10, 34).map((p) => p.featured_media && p.featured_media.src).filter(Boolean); Object.values(s.lookbook.blocks).forEach((b, i) => { b.settings.image = pics[i * 3]; }); }
   }
   if (tpl === 'page.about') {
-    if (s.intro) s.intro.blocks.slide.settings.image = img('indigo-anarkali-set');
+    if (s.intro && !s.intro.blocks.slide.settings.image_asset) s.intro.blocks.slide.settings.image = img('indigo-anarkali-set');
     if (s.craft) s.craft.settings.image = img('noor-grey-floral-handblock-print-a-line-kurta-set');
   }
 }

@@ -15,7 +15,9 @@
       "heading_font": "cormorant",
       "body_font": "jost",
       "cart_type": "drawer",
-      "free_shipping_threshold": 2999
+      "free_shipping_threshold": 2999,
+      "contact_address": "Vashi, Navi Mumbai",
+      "contact_hours": ""
     }
   }
 }

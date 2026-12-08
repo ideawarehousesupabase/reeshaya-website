@@ -3,7 +3,7 @@
   store search for the print name. Cover: the chosen image, else the bundled
   photo (image_asset), else a coloured block-print disc.
 {%- endcomment -%}
-<section class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+<section id="prints" class="section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="container">
     {%- render 'section-head',
       eyebrow: section.settings.eyebrow,
@@ -11,6 +11,9 @@
       text: section.settings.text,
       align: 'center'
     -%}
+    {%- if section.settings.custom_note != blank -%}
+      <p class="prints__custom">{{ section.settings.custom_note }}</p>
+    {%- endif -%}
     <div class="prints reveal" style="--cols: {{ section.blocks.size | at_most: 6 | at_least: 3 }}">
       {%- for block in section.blocks -%}
         {%- liquid
@@ -48,6 +51,7 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Rooted in craft" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop by <em>print</em>" },
     { "type": "text", "id": "text", "label": "Text", "default": "Every technique carries a story — find the one that speaks to you." },
+    { "type": "text", "id": "custom_note", "label": "Customise line", "default": "Love a fabric? Buy it by the metre and get any style custom-made in the print of your choice.", "info": "Leave empty to hide." },
     {
       "type": "select", "id": "color_scheme", "label": "Colour scheme",
       "options": [

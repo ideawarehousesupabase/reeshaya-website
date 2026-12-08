@@ -107,23 +107,41 @@
      --------------------------------------------------------------------- */
   function initAnnouncement(scope) {
     $$('[data-announcement]', scope).forEach(function (bar) {
+      if (bar._annReady) return;
       var msgs = $$('.announcement__msg', bar);
       if (msgs.length < 2) return;
-      var i = 0, timer;
-      var show = function (n) {
-        msgs[i].classList.remove('is-active');
+      bar._annReady = true;
+      var i = Math.max(0, msgs.findIndex(function (m) { return m.classList.contains('is-active'); }));
+      var timer, resumeTimer, hovering = false;
+      // Swap at once (no waiting on a CSS fade) and slide the new message in from the side it came from
+      var show = function (n, dir) {
+        msgs[i].classList.remove('is-active', 'from-left');
         msgs[i].setAttribute('aria-hidden', 'true');
         i = (n + msgs.length) % msgs.length;
-        msgs[i].classList.add('is-active');
-        msgs[i].removeAttribute('aria-hidden');
+        var m = msgs[i];
+        void m.offsetWidth; // restart the slide-in animation
+        m.classList.add('is-active');
+        m.classList.toggle('from-left', dir < 0);
+        m.removeAttribute('aria-hidden');
       };
-      var start = function () { stop(); timer = setInterval(function () { show(i + 1); }, 5000); };
-      var stop = function () { clearInterval(timer); };
-      bar.addEventListener('mouseenter', stop);
-      bar.addEventListener('mouseleave', start);
+      var stop = function () { clearInterval(timer); clearTimeout(resumeTimer); };
+      var start = function () { stop(); timer = setInterval(function () { show(i + 1, 1); }, 5000); };
+      // After a manual change, wait a little longer before auto-rotating again
+      var go = function (dir) { show(i + dir, dir); stop(); if (!hovering) resumeTimer = setTimeout(start, 8000); };
+      bar.addEventListener('mouseenter', function () { hovering = true; stop(); });
+      bar.addEventListener('mouseleave', function () { hovering = false; start(); });
       var prev = $('[data-ann-prev]', bar), next = $('[data-ann-next]', bar);
-      if (prev) prev.addEventListener('click', function () { show(i - 1); start(); });
-      if (next) next.addEventListener('click', function () { show(i + 1); start(); });
+      if (prev) prev.addEventListener('click', function (e) { e.preventDefault(); go(-1); });
+      if (next) next.addEventListener('click', function (e) { e.preventDefault(); go(1); });
+      // Swipe left / right on phones
+      var x0 = null;
+      bar.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      bar.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      }, { passive: true });
       start();
     });
   }
@@ -743,7 +761,20 @@
     initReveal(scope);
   }
 
+  /* Back button: return to the previous page on this site; if the visitor
+     arrived from elsewhere (or opened the link directly), go to the homepage. */
+  function initBack() {
+    $$('[data-back]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var sameSite = false;
+        try { sameSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+        if (sameSite && history.length > 1) { e.preventDefault(); history.back(); }
+      });
+    });
+  }
+
   function boot() {
+    initBack();
     initHeader();
     initSearch();
     initScope(document);

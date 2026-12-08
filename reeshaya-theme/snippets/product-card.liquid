@@ -3,6 +3,7 @@
   Params:
   - product: product object (blank renders a placeholder card)
   - index: number, used for placeholders
+  - ph_label: optional text for a 'coming soon' style placeholder (no fake name/price)
   - eager: true for above-the-fold cards
   - sizes: image sizes attribute override
 {%- endcomment -%}
@@ -17,6 +18,11 @@
 
 {%- if product == blank or product.title == blank -%}
   {%- assign ph = index | default: 1 | modulo: 6 | plus: 1 -%}
+  {%- if ph_label != blank -%}
+    <div class="card card--placeholder card--soon">
+      <div class="card__media"><span class="card__soon">{% render 'motif', type: 'rosette' %}<span>{{ ph_label }}</span></span></div>
+    </div>
+  {%- else -%}
   <div class="card card--placeholder">
     <div class="card__media">
       {{ 'product-' | append: ph | placeholder_svg_tag: 'placeholder-svg' }}
@@ -26,6 +32,7 @@
       <div class="price"><span class="price__now">{{ 99900 | money }}</span></div>
     </div>
   </div>
+  {%- endif -%}
 {%- else -%}
   {%- liquid
     assign show_secondary = settings.card_secondary_image

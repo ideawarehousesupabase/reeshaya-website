@@ -44,7 +44,7 @@
         "t5"
       ],
       "settings": {
-        "color_scheme": "terracotta",
+        "color_scheme": "blush",
         "speed": 45
       }
     },
@@ -54,7 +54,7 @@
         "msg-1": {
           "type": "message",
           "settings": {
-            "text": "5% off your first order · code FIRST5",
+            "text": "10% off your first order · code FIRST10",
             "link": "/collections/all"
           }
         },

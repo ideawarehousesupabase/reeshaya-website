@@ -11,11 +11,11 @@ const mkImage = (src, alt) => ({ id: mediaId++, src, alt: alt || '', width: 1200
 const CATEGORY_TITLES = {
   kurtis: 'Kurtas', 'short-kurti': 'Short kurti', 'long-kurti': 'Long kurti', 'dupatta-set': 'Dupatta sets',
   dresses: 'Dresses', minis: 'Mini dresses', maxis: 'Maxi dresses',
-  tops: 'Tops', 'crop-tops': 'Crop tops', shirts: 'Shirts', shrug: 'Shrugs',
+  tops: 'Tops', 'crop-tops': 'Short tops', shirts: 'Shirts', shrug: 'Shrugs',
   'co-ord-sets': 'Co-ord sets', skirts: 'Skirts', 'long-skirts': 'Long skirts', 'short-skirts': 'Short skirts', palazzos: 'Palazzos'
 };
 const PRINTS = [
-  ['Bagru', /bagru/i], ['Dabu', /dabu/i], ['Vanaspati', /vansapti|vanaspati/i], ['Kalamkari', /kalamkari/i],
+  ['Ikkat', /ikk?at/i], ['Bagru', /bagru/i], ['Dabu', /dabu/i], ['Vanaspati', /vansapti|vanaspati/i], ['Kalamkari', /kalamkari/i],
   ['Kantha', /kantha/i], ['Handblock', /hand\s?block/i]
 ];
 
@@ -100,7 +100,7 @@ const DEFS = [
   { handle: 'minis', title: 'Mini dresses', list: () => inCats(['minis']) },
   { handle: 'maxis', title: 'Maxi dresses', list: () => inCats(['maxis']) },
   { handle: 'tops', title: 'Tops', list: () => inCats(['tops', 'crop-tops']) },
-  { handle: 'crop-tops', title: 'Crop tops', list: () => inCats(['crop-tops']) },
+  { handle: 'short-tops', title: 'Short tops', list: () => inCats(['crop-tops']) },
   { handle: 'shirts', title: 'Shirts', list: () => inCats(['shirts']) },
   { handle: 'shrug', title: 'Shrugs', list: () => inCats(['shrug']) },
   { handle: 'co-ord-sets', title: 'Co-ord sets', list: () => inCats(['co-ord-sets']) },
@@ -108,9 +108,16 @@ const DEFS = [
   { handle: 'long-skirts', title: 'Long skirts', list: () => inCats(['long-skirts']) },
   { handle: 'short-skirts', title: 'Short skirts', list: () => inCats(['short-skirts']) },
   { handle: 'palazzos', title: 'Palazzos', list: () => inCats(['palazzos']) },
+  { handle: 'blouses', title: 'Blouses', template_suffix: 'blouses', list: () => [], description: '<p>Hand block printed blouses.</p>' },
   { handle: 'sale', title: 'Sale', list: () => products.filter((p) => p.compare_at_price), description: '<p>Pieces with a reduced price. Set a compare-at price on any product in Shopify to include it here.</p>' },
   { handle: 'trending-now', title: 'Trending now', list: () => pick(['paisley-muse-a-line-fit-dress', 'indigo-anarkali-set', 'rangrez-embroidered-kurta-set', 'noor-grey-floral-handblock-print-a-line-kurta-set', 'olive-green-cotton-bagru-print-kurti-set', 'neelrekha-print-short-kurti', 'vansapti-a-line-slit-dress', 'sage-blue-base-vansapti-cotton-short-kurti', 'mustard-bloom-tiered-maxi-dress', 'blue-floral-cotton-kurta-set']) },
   { handle: 'soft-girl-summer', title: 'Soft girl summer', list: () => pick(['ivory-bloom-short-kurti', 'boat-neck-kurti', 'reeshaya-midnight-bloom-tulip-top', 'reeshaya-bluebell-bloom-top', 'reeshaya-floral-mini-dress', 'reeshaya-midnight-paisley-mini-dress', 'reeshaya-aline-dabu-print-kurti', 'vansapti-print-short-kurti']) },
+  // Fabric by the metre — empty until fabric products are added in Shopify
+  { handle: 'fabrics', title: 'Fabrics', list: () => [], description: '<p>Hand block printed fabrics, sold by the metre.</p>' },
+  // One collection per print (template collection.print): fabrics + clothes in that print
+  ...['Ikkat', 'Kalamkari', 'Bagru', 'Dabu', 'Vanaspati'].map((name) => ({
+    handle: name.toLowerCase(), title: name, template_suffix: 'print', list: () => products.filter((p) => p.prints.includes(name))
+  })),
   { handle: 'best-sellers', title: 'Best sellers', list: () => pick(['paisley-muse-a-line-fit-dress', 'rangrez-embroidered-kurta-set', 'indigo-anarkali-set', 'noor-grey-floral-handblock-print-a-line-kurta-set', 'a-line-handblock-print-dress', 'cotton-3-piece-set']) }
 ];
 const SORT_OPTIONS = [
@@ -122,7 +129,7 @@ const SORT_OPTIONS = [
 function baseCollection(def, i) {
   const list = def.list();
   return {
-    id: 7000 + i, handle: def.handle, title: def.title, url: `/collections/${def.handle}`,
+    id: 7000 + i, handle: def.handle, title: def.title, url: `/collections/${def.handle}`, template_suffix: def.template_suffix || null,
     description: def.description || '', image: null, featured_image: list[0] ? list[0].featured_media : null,
     products: list, products_count: list.length, all_products_count: list.length,
     sort_by: null, default_sort_by: 'manual', sort_options: SORT_OPTIONS, filters: []

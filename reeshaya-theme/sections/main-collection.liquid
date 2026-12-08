@@ -1,6 +1,6 @@
 {%- liquid
   assign show_filters = false
-  if section.settings.enable_filtering and collection.filters.size > 0
+  if section.settings.enable_filtering and collection.filters.size > 0 and collection.all_products_count > 0
     assign show_filters = true
   endif
   assign active_count = 0
@@ -39,7 +39,7 @@
   </div>
 </div>
 
-<div class="container" style="padding-bottom: clamp(3rem, 6vw, 5rem);">
+<div class="container" style="padding-bottom: {% if collection.all_products_count == 0 %}0{% else %}clamp(3rem, 6vw, 5rem){% endif %};">
   {%- comment -%} ---------- Sub-category chips from the main menu ---------- {%- endcomment -%}
   {%- if section.settings.chips_menu != blank -%}
     {%- for link in section.settings.chips_menu.links -%}
@@ -59,6 +59,7 @@
 
   {%- paginate collection.products by section.settings.per_page -%}
     {%- comment -%} ---------- Toolbar ---------- {%- endcomment -%}
+    {%- if collection.all_products_count > 0 -%}
     <div class="toolbar">
       {%- if show_filters -%}
         <button type="button" class="toolbar__filter-btn" data-open="FacetDrawer" aria-controls="FacetDrawer">
@@ -78,6 +79,7 @@
         </div>
       {%- endif -%}
     </div>
+    {%- endif -%}
 
     <div class="coll-layout{% if show_filters %} coll-layout--filters{% endif %}">
       {%- comment -%} ---------- Filters (sidebar on desktop, drawer on mobile) ---------- {%- endcomment -%}
@@ -228,9 +230,9 @@
               <p>Try removing a filter or two — new prints arrive often.</p>
               <a href="{{ collection.url }}" class="btn btn--outline">Clear filters</a>
             {%- else -%}
-              <h2 class="h3">New prints are on their way</h2>
-              <p>This collection is being restocked. Explore our other pieces meanwhile.</p>
-              <a href="{{ routes.all_products_collection_url }}" class="btn">Shop all</a>
+              <h2 class="h1 empty__soon">{{ section.settings.empty_heading | default: 'Coming <em>soon</em>' }}</h2>
+              <p>{{ section.settings.empty_text | default: 'New pieces are being hand block printed for this collection. Explore our other pieces meanwhile.' }}</p>
+              <a href="{{ section.settings.empty_button_link | default: routes.all_products_collection_url }}" class="btn">{{ section.settings.empty_button_label | default: 'Shop all' }}</a>
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -253,7 +255,12 @@
       "default": "3"
     },
     { "type": "checkbox", "id": "enable_filtering", "label": "Enable filters", "default": true, "info": "Manage filters with the Shopify Search & Discovery app (size, colour, price, availability, fabric…)." },
-    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true }
+    { "type": "checkbox", "id": "enable_sorting", "label": "Enable sorting", "default": true },
+    { "type": "header", "content": "When the collection is empty" },
+    { "type": "inline_richtext", "id": "empty_heading", "label": "Heading", "info": "Default: Coming soon" },
+    { "type": "text", "id": "empty_text", "label": "Text" },
+    { "type": "text", "id": "empty_button_label", "label": "Button label", "info": "Default: Shop all" },
+    { "type": "url", "id": "empty_button_link", "label": "Button link" }
   ]
 }
 {% endschema %}

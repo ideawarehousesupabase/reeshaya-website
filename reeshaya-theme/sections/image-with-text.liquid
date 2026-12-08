@@ -20,9 +20,32 @@
         style="--frame-color: {{ section.settings.frame_color | default: '#3E2519' }}; --frame-w: {{ section.settings.frame_width }}px; --focus-y: {{ section.settings.image_focus }}%;"
       >
         <div class="iwt__frame shape-{{ section.settings.shape }}">
+          {%- if section.settings.visual == 'collage' -%}
+            {%- comment -%} Six photos set like window panes inside the arch: tall centre pane under the crown, two stacked panes each side, short pane below the centre {%- endcomment -%}
+            {%- assign c_assets = section.settings.collage_assets | remove: ' ' | split: ',' -%}
+            {%- assign c_alts = section.settings.collage_alts | split: '|' -%}
+            <div class="media iwt__collage shape-{{ section.settings.shape }}">
+              {%- for n in (1..6) -%}
+                {%- assign c_key = 'collage_' | append: n -%}
+                {%- assign c_pic = section.settings[c_key] -%}
+                {%- assign c_file = c_assets[forloop.index0] -%}
+                {%- assign c_alt = c_alts[forloop.index0] | strip -%}
+                {%- if c_pic != blank or c_file != blank -%}
+                  <div class="iwt__pane iwt__pane--{{ n }}">
+                    {%- if c_pic != blank -%}
+                      {{ c_pic | image_url: width: 800 | image_tag: widths: '300,450,600,800', sizes: '(min-width: 990px) 18vw, 36vw', loading: 'lazy', alt: c_alt }}
+                    {%- else -%}
+                      <img src="{{ c_file | asset_url }}" alt="{{ c_alt | escape }}" width="825" height="1100" loading="lazy">
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- else -%}
           <div class="media shape-{{ section.settings.shape }}">
             {%- render 'hero-img', image: section.settings.image, asset: section.settings.image_asset, w: 900, h: 1397, alt: section.settings.image_alt, sizes: '(min-width: 990px) 45vw, 92vw', loading: 'lazy', show: use_main_asset -%}
           </div>
+          {%- endif -%}
         </div>
         {%- if has_second -%}
           <div class="iwt__second">
@@ -67,12 +90,25 @@
   "max_blocks": 4,
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "image_asset", "label": "Bundled photo file (used when no image is chosen)", "info": "A file in the theme's assets folder, e.g. craft-dabu.jpg." },
+    { "type": "text", "id": "image_asset", "label": "Bundled photo file (used when no image is chosen)", "info": "A file in the theme's assets folder, e.g. craft-kurta.jpg." },
     { "type": "text", "id": "image_alt", "label": "Main image description (alt text)" },
     { "type": "range", "id": "image_focus", "label": "Main image vertical focus", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50, "info": "Lower keeps the top of the photo (faces) inside the frame." },
     { "type": "image_picker", "id": "image_2", "label": "Small overlapping image", "info": "Optional detail shot, e.g. a printing block." },
     { "type": "text", "id": "image_2_asset", "label": "Bundled small photo file (used when no image is chosen)", "info": "e.g. craft-block.jpg" },
     { "type": "text", "id": "image_2_alt", "label": "Small image description (alt text)" },
+    {
+      "type": "select", "id": "visual", "label": "Picture style",
+      "options": [{ "value": "image", "label": "Single photo" }, { "value": "collage", "label": "Collage of six photos inside the frame" }],
+      "default": "image"
+    },
+    { "type": "image_picker", "id": "collage_1", "label": "Collage photo 1 (tall, centre)" },
+    { "type": "image_picker", "id": "collage_2", "label": "Collage photo 2 (left, top)" },
+    { "type": "image_picker", "id": "collage_3", "label": "Collage photo 3 (left, bottom)" },
+    { "type": "image_picker", "id": "collage_4", "label": "Collage photo 4 (right, top)" },
+    { "type": "image_picker", "id": "collage_5", "label": "Collage photo 5 (centre, bottom)" },
+    { "type": "image_picker", "id": "collage_6", "label": "Collage photo 6 (right, bottom)" },
+    { "type": "text", "id": "collage_assets", "label": "Bundled collage photo files", "info": "Comma separated, in the order above; used where no photo is chosen. e.g. story-1.jpg, story-2.jpg" },
+    { "type": "text", "id": "collage_alts", "label": "Collage photo descriptions (alt text)", "info": "Separated by | in the order above." },
     { "type": "checkbox", "id": "frame", "label": "Dark border around images", "default": true },
     { "type": "color", "id": "frame_color", "label": "Border colour", "default": "#3E2519" },
     { "type": "range", "id": "frame_width", "label": "Border width", "min": 2, "max": 24, "step": 1, "unit": "px", "default": 12 },
