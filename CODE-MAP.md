@@ -68,7 +68,7 @@ Order and default text: **`templates/index.json`**. Each row below is one entry 
 | 1c | ↳ Slide 3: **Our Story** collage | block `story` | `hero.liquid:65` | `/* Our Story slide */` (`:1119`) | — |
 | 1d | ↳ Slide dots | — | `hero.liquid:181` (`.hero__nav`) | `.hero__dot` (`:464`) | dot clicks in `initHero()` |
 | 2 | "A collection for every chapter": arch category tiles | `categories` | `sections/collection-list.liquid` | Section 11 (`:481`) | — |
-| 3 | "Shop by print": circular swatches | `prints` | `sections/print-swatches.liquid` | `.prints` (`:1024`) | — |
+| 3 | "Shop by print": round fabric covers (Ikkat, Kalamkari, Bagru, Dabu, Vanaspati) | `prints` | `sections/print-swatches.liquid` | `.prints` (`:1024`) | — |
 | 4 | "Every print, pressed by hand": craft story with 4 steps | `craft` | `sections/image-with-text.liquid` | Section 13 (`:567`) | — |
 | 5 | "Best sellers" on deep brown | `bestsellers` | `sections/featured-collection.liquid` | Section 12 + `.scheme-brown` | `initCarousels()` |
 | 6 | "Clothes that feel like home" on **olive** | `statement` | `sections/rich-text.liquid` (`color_scheme: olive`) | Section 16 (`:623`), `.scheme-olive` | — |
@@ -220,6 +220,7 @@ CSS: Section 25 Account (`:959`). If the store switches to Shopify's *new custom
 | `story-1.jpg` … `story-6.jpg` | Hero slide 3 (Our Story collage) |
 | `craft-dabu.jpg`, `craft-block.jpg` | Homepage craft section ("Dabu" image-with-text: model in the arch frame, printing block in the square) |
 | `logo-reeshaya.png`, `logo-reeshaya-light.png` | Brand logo (original colours for light backgrounds; cream + blush for the footer) via `snippets/brand-mark.liquid` |
+| `print-ikkat.jpg`, `print-kalamkari.jpg`, `print-bagru.jpg`, `print-dabu.jpg`, `print-vanaspati.jpg` | "Shop by print" round covers (each print block's "Bundled cover file"; choosing a Cover image in the editor replaces it) |
 | `favicon-r.png` | Browser-tab icon and Apple touch icon, used when no Favicon is chosen in Theme settings |
 
 Replace them in the theme editor by choosing images on the slide. No code change is needed.

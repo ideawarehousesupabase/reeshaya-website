@@ -266,46 +266,51 @@
         "p1": {
           "type": "print",
           "settings": {
-            "title": "Bagru",
-            "origin": "Rajasthan · natural dyes",
-            "color": "#9C4A2F",
-            "search_term": "bagru"
+            "title": "Ikkat",
+            "origin": "Resist-dyed handloom",
+            "image_asset": "print-ikkat.jpg",
+            "color": "#3A2E3F",
+            "search_term": "ikkat"
           }
         },
         "p2": {
           "type": "print",
           "settings": {
-            "title": "Dabu",
-            "origin": "Mud-resist · indigo",
-            "color": "#2F3E5C",
-            "search_term": "dabu"
+            "title": "Kalamkari",
+            "origin": "Pen-drawn heritage",
+            "image_asset": "print-kalamkari.jpg",
+            "color": "#B08236",
+            "search_term": "kalamkari"
           }
         },
         "p3": {
           "type": "print",
           "settings": {
-            "title": "Vanaspati",
-            "origin": "Botanical motifs",
-            "color": "#6E7B5B",
-            "search_term": "vansapti"
+            "title": "Bagru",
+            "origin": "Natural dyes · hand block",
+            "image_asset": "print-bagru.jpg",
+            "color": "#9C4A2F",
+            "search_term": "bagru"
           }
         },
         "p4": {
           "type": "print",
           "settings": {
-            "title": "Kalamkari",
-            "origin": "Pen-drawn heritage",
-            "color": "#B08236",
-            "search_term": "kalamkari"
+            "title": "Dabu",
+            "origin": "Mud-resist · indigo",
+            "image_asset": "print-dabu.jpg",
+            "color": "#2F3E5C",
+            "search_term": "dabu"
           }
         },
         "p5": {
           "type": "print",
           "settings": {
-            "title": "Kantha",
-            "origin": "Running-stitch craft",
-            "color": "#A2614F",
-            "search_term": "kantha"
+            "title": "Vanaspati",
+            "origin": "Botanical motifs",
+            "image_asset": "print-vanaspati.jpg",
+            "color": "#6E7B5B",
+            "search_term": "vansapti"
           }
         }
       },
