@@ -111,7 +111,6 @@ const notFound = () => ({ template: '404', pageType: '404', title: 'Page not fou
 function samplePhotos(tpl, t) {
   const s = t.sections, img = (h, i = 0) => C.byHandle[h] && C.byHandle[h].media[i] && C.byHandle[h].media[i].src;
   if (tpl === 'index') {
-    if (s.craft) { s.craft.settings.image = img('noor-grey-floral-handblock-print-a-line-kurta-set'); s.craft.settings.image_2 = img('olive-green-cotton-bagru-print-kurti-set'); }
     if (s.summer) s.summer.settings.feature_image = img('reeshaya-floral-mini-dress');
     if (s.lookbook) { const pics = C.products.slice(10, 34).map((p) => p.featured_media && p.featured_media.src).filter(Boolean); Object.values(s.lookbook.blocks).forEach((b, i) => { b.settings.image = pics[i * 3]; }); }
   }

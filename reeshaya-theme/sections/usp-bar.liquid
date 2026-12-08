@@ -1,4 +1,4 @@
-<section class="section usp-section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+<section class="section usp-section scheme-{{ section.settings.color_scheme }}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px; --gap-top: {{ section.settings.margin_top | default: 0 }}px;">
   <div class="container">
     <ul class="usp usp__list" role="list">
       {%- for block in section.blocks -%}
@@ -27,6 +27,7 @@
       ],
       "default": "ivory"
     },
+    { "type": "range", "id": "margin_top", "label": "Space above the strip", "info": "Gap between this strip and the section above it.", "min": 0, "max": 120, "step": 8, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 0 }
   ],

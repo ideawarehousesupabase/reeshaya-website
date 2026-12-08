@@ -136,8 +136,7 @@
       var slides = $$('.hero__slide', hero);
       var dots = $$('[data-hero-dot]', hero);
       if (slides.length < 2) return;
-      var i = 0, timer;
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var i = 0, timer, holdTimer;
       var go = function (n) {
         slides[i].classList.remove('is-active');
         slides[i].setAttribute('aria-hidden', 'true');
@@ -147,21 +146,57 @@
         slides[i].removeAttribute('aria-hidden');
         if (dots[i]) { dots[i].classList.add('is-active'); dots[i].setAttribute('aria-current', 'true'); }
       };
+      // Time each slide stays before moving on (theme editor "Slide speed", minimum 2s)
       var speed = Math.max(2, parseInt(hero.dataset.speed || '6', 10)) * 1000;
+      // How long a slide waits after the shopper moves the mouse over it or taps it
+      var HOLD = Math.max(4000, speed * 2);
+      var autoplay = hero.dataset.autoplay === 'true';
+      var keyboardInside = false, editorPaused = false;
       var stop = function () { clearInterval(timer); timer = null; };
       var restart = function () {
         stop();
-        if (hero.dataset.autoplay === 'true' && !reduceMotion && !hero._paused) {
+        if (autoplay && !editorPaused && !keyboardInside && !holdTimer && !document.hidden) {
           timer = setInterval(function () { go(i + 1); }, speed);
         }
       };
-      dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); restart(); }); });
-      // Pause while keyboard focus is inside the hero, resume when it leaves
-      hero.addEventListener('focusin', stop);
-      hero.addEventListener('focusout', function (e) { if (!hero.contains(e.relatedTarget)) restart(); });
+      // Hold the current slide, then carry on rotating once the shopper has been still for HOLD ms
+      var hold = function () {
+        if (!autoplay) return;
+        stop();
+        clearTimeout(holdTimer);
+        hero.classList.add('is-paused');
+        holdTimer = setTimeout(function () {
+          holdTimer = null;
+          hero.classList.remove('is-paused');
+          if (!keyboardInside && !editorPaused && !document.hidden) go(i + 1);
+          restart();
+        }, HOLD);
+      };
+      var release = function () {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+        hero.classList.remove('is-paused');
+        restart();
+      };
+      var hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+      // Computer: moving the mouse over the hero makes it wait; leaving the hero resumes the rotation
+      hero.addEventListener('mousemove', function () { if (hasMouse.matches) hold(); });
+      hero.addEventListener('mouseleave', function () { if (hasMouse.matches) release(); });
+      // Phone / tablet: a tap on the hero makes it wait (links and buttons still work as usual)
+      hero.addEventListener('touchstart', hold, { passive: true });
+      // Dots change slide, then wait before moving on
+      dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); hold(); }); });
+      // Keyboard users: stay put while tab focus is inside the hero
+      hero.addEventListener('focusin', function (e) {
+        if (e.target.matches && e.target.matches(':focus-visible')) { keyboardInside = true; stop(); }
+      });
+      hero.addEventListener('focusout', function (e) {
+        if (!hero.contains(e.relatedTarget)) { keyboardInside = false; restart(); }
+      });
       // Don't rotate in a background tab
       document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else restart(); });
-      hero._goTo = function (n) { hero._paused = true; stop(); go(n); };
+      // Theme editor: selecting a slide block shows it and stops rotation
+      hero._goTo = function (n) { editorPaused = true; stop(); go(n); };
       restart();
     });
   }

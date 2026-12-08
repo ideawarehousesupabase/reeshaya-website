@@ -1,24 +1,33 @@
 {%- liquid
   assign has_second = false
-  if section.settings.image_2 != blank
+  if section.settings.image_2 != blank or section.settings.image_2_asset != blank
     assign has_second = true
+  endif
+  assign use_main_asset = false
+  if section.settings.image_asset != blank
+    assign use_main_asset = true
+  endif
+  assign use_second_asset = false
+  if section.settings.image_2_asset != blank
+    assign use_second_asset = true
   endif
 -%}
 <section class="section scheme-{{ section.settings.color_scheme }}{% if section.settings.pattern %} pattern-bg{% endif %}" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="container">
     <div class="iwt{% if section.settings.media_position == 'right' %} iwt--media-right{% endif %}">
-      <div class="iwt__visual reveal{% unless has_second %} iwt__visual--single{% endunless %}">
-        <div class="media shape-{{ section.settings.shape }}">
-          {%- if section.settings.image != blank -%}
-            {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '400,600,800,1000,1200', sizes: '(min-width: 990px) 45vw, 92vw', loading: 'lazy' }}
-          {%- else -%}
-            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
-          {%- endif -%}
+      <div
+        class="iwt__visual reveal{% unless has_second %} iwt__visual--single{% endunless %}{% if section.settings.frame %} iwt__visual--framed{% endif %}"
+        style="--frame-color: {{ section.settings.frame_color | default: '#3E2519' }}; --frame-w: {{ section.settings.frame_width }}px; --focus-y: {{ section.settings.image_focus }}%;"
+      >
+        <div class="iwt__frame shape-{{ section.settings.shape }}">
+          <div class="media shape-{{ section.settings.shape }}">
+            {%- render 'hero-img', image: section.settings.image, asset: section.settings.image_asset, w: 900, h: 1397, alt: section.settings.image_alt, sizes: '(min-width: 990px) 45vw, 92vw', loading: 'lazy', show: use_main_asset -%}
+          </div>
         </div>
         {%- if has_second -%}
           <div class="iwt__second">
             <div class="media">
-              {{ section.settings.image_2 | image_url: width: 600 | image_tag: widths: '300,450,600', sizes: '(min-width: 990px) 20vw, 40vw', loading: 'lazy' }}
+              {%- render 'hero-img', image: section.settings.image_2, asset: section.settings.image_2_asset, w: 640, h: 640, alt: section.settings.image_2_alt, sizes: '(min-width: 990px) 20vw, 40vw', loading: 'lazy', show: use_second_asset -%}
             </div>
           </div>
         {%- endif -%}
@@ -58,7 +67,15 @@
   "max_blocks": 4,
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Bundled photo file (used when no image is chosen)", "info": "A file in the theme's assets folder, e.g. craft-dabu.jpg." },
+    { "type": "text", "id": "image_alt", "label": "Main image description (alt text)" },
+    { "type": "range", "id": "image_focus", "label": "Main image vertical focus", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50, "info": "Lower keeps the top of the photo (faces) inside the frame." },
     { "type": "image_picker", "id": "image_2", "label": "Small overlapping image", "info": "Optional detail shot, e.g. a printing block." },
+    { "type": "text", "id": "image_2_asset", "label": "Bundled small photo file (used when no image is chosen)", "info": "e.g. craft-block.jpg" },
+    { "type": "text", "id": "image_2_alt", "label": "Small image description (alt text)" },
+    { "type": "checkbox", "id": "frame", "label": "Dark border around images", "default": true },
+    { "type": "color", "id": "frame_color", "label": "Border colour", "default": "#3E2519" },
+    { "type": "range", "id": "frame_width", "label": "Border width", "min": 2, "max": 24, "step": 1, "unit": "px", "default": 12 },
     {
       "type": "select", "id": "shape", "label": "Main image shape",
       "options": [

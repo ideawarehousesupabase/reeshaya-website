@@ -24,7 +24,7 @@
       {%- if logo != blank -%}
         {{ logo | image_url: width: 520 | image_tag: widths: '160,260,390,520', sizes: '(min-width: 990px) 260px, 130px', alt: shop.name, loading: 'eager' }}
       {%- else -%}
-        <span class="logo__text">{{ shop.name | downcase }}</span>
+        {%- render 'brand-mark' -%}
       {%- endif -%}
       {%- if section.settings.tagline != blank -%}
         <span class="logo__tag">{{ section.settings.tagline }}</span>
@@ -134,7 +134,7 @@
   <div class="drawer__overlay" data-close></div>
   <div class="drawer__panel">
     <div class="drawer__head">
-      <span class="logo__text" style="font-size:1.7rem">{{ shop.name | downcase }}</span>
+      {%- render 'brand-mark', style: 'font-size: 1.7rem' -%}
       <button type="button" class="icon-btn" data-close aria-label="Close menu">{% render 'icon', icon: 'close' %}</button>
     </div>
     <div class="drawer__body">

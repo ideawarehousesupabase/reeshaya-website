@@ -14,7 +14,7 @@
   <body>
     <main class="pw pattern-bg">
       <div class="pw__inner">
-        <p class="logo__text" style="font-size: 2.6rem; margin-bottom: 1.5rem;">{{ shop.name | downcase }}</p>
+        <p style="margin-bottom: 1.5rem;">{%- render 'brand-mark', style: 'font-size: 2.6rem' -%}</p>
         {%- render 'motif', type: 'divider' -%}
         <h1 class="h2">Here's your gift card</h1>
         <p class="h1" style="color: var(--c-accent); margin: 1rem 0;">{{ gift_card.balance | money }}</p>

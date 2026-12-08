@@ -21,7 +21,7 @@
                 {%- if block.settings.logo != blank -%}
                   {{ block.settings.logo | image_url: width: 400 | image_tag: widths: '200,400', sizes: '200px', alt: shop.name, loading: 'lazy', style: 'width: 180px' }}
                 {%- else -%}
-                  <span class="logo__text">{{ shop.name | downcase }}</span>
+                  {%- render 'brand-mark', variant: 'light' -%}
                 {%- endif -%}
               </a>
               {%- if block.settings.text != blank -%}<div class="rte">{{ block.settings.text }}</div>{%- endif -%}

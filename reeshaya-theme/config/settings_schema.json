@@ -10,7 +10,8 @@
   {
     "name": "Logo & favicon",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Transparent PNG or SVG works best. Leave empty to use the text wordmark." },
+      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Transparent PNG or SVG works best. Leave empty to use the R monogram wordmark below." },
+      { "type": "checkbox", "id": "use_monogram", "label": "Use the Reeshaya logo artwork", "default": true, "info": "Shows the bundled Reeshaya logo (dress + R + eeshaya) in the header, menu, footer, password page and gift card. Turn off to show the store name as text." },
       { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 60, "max": 260, "step": 2, "unit": "px", "default": 150 },
       { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square image, 64 × 64px recommended." }
     ]
