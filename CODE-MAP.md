@@ -68,7 +68,7 @@ Order and default text: **`templates/index.json`**. Each row below is one entry 
 | 1c | ↳ Slide 3: **Our Story** collage | block `story` | `hero.liquid:65` | `/* Our Story slide */` (`:1155`) | — |
 | 1d | ↳ Slide dots | — | `hero.liquid:183` (`.hero__nav`) | `.hero__dot` (`:477`) | dot clicks in `initHero()` |
 | 1e | Muted pink-orange scrolling **ribbon** ("Hand block printed • Pure breathable cotton • …"), large size, right under the hero | `ribbon` | `sections/ticker.liquid` (colour scheme "blush", size "Large") | `.ticker` (`:1045`), `.ticker--large`, `.scheme-blush` (`:41`) | CSS animation only |
-| 2 | "A collection for every chapter": arch category tiles (Kurtas uses the bundled photo `category-kurtas.jpg`; the others show each collection's first product photo) | `categories` | `sections/collection-list.liquid` (block setting "Bundled photo file") | Section 11 (`:494`) | — |
+| 2 | "A collection for every chapter": arch category tiles (every tile uses a bundled photo: `category-kurtas.jpg`, `category-dresses.jpg`, `category-co-ords.jpg`, `category-tops.jpg`, `category-minis.jpg`; clear a tile's "Bundled photo file" to fall back to the collection image or its first product photo) | `categories` | `sections/collection-list.liquid` (block setting "Bundled photo file") | Section 11 (`:494`) | — |
 | 3 | "Shop by print": round fabric covers (Ikkat, Kalamkari, Bagru, Dabu, Vanaspati), each opening that print's page (section 4a), plus the plain "— Love a fabric?…" line (section setting "Customise line") | `prints` | `sections/print-swatches.liquid` (section `id="prints"`; each block links to collection `ikkat`, `kalamkari`, `bagru`, `dabu`, `vanaspati`) | `.prints` (`:1055`), `.prints__custom` (dash + italic line) | — |
 | 4 | "Every print, pressed by hand": craft story with 4 steps | `craft` | `sections/image-with-text.liquid` | Section 13 (`:585`) | — |
 | 5 | "Clothes that feel like home" on **olive** | `statement` | `sections/rich-text.liquid` (`color_scheme: olive`) | Section 16 (`:653`), `.scheme-olive` | — |
@@ -246,6 +246,7 @@ CSS: Section 25 Account (`:989`). If the store switches to Shopify's *new custom
 | `print-ikkat.jpg`, `print-kalamkari.jpg`, `print-bagru.jpg`, `print-dabu.jpg`, `print-vanaspati.jpg` | "Shop by print" round covers (each print block's "Bundled cover file"; choosing a Cover image in the editor replaces it) and the print page intro photo |
 | `fabric-<print>-1.jpg` … `-3.jpg` (15 files) | Sample fabric cards on print pages (close-ups cropped from the same photos) |
 | `category-kurtas.jpg` | Homepage "Kurtas" arch tile (model in the indigo Dabu kurta set, cut out and placed in the same mirror room as the other tiles) |
+| `category-dresses.jpg`, `category-co-ords.jpg`, `category-tops.jpg`, `category-minis.jpg` | Homepage Dresses / Co-ord sets / Tops & shirts / Mini dresses tiles (bundled so the tiles never go blank when a collection has no products or photos) |
 | `about-hero.jpg` | Our story page intro photo in the pointed arch (model in the cream floral dress, cropped so she is centred) |
 | `favicon-r.png` | Browser-tab icon and Apple touch icon, used when no Favicon is chosen in Theme settings |
 
@@ -271,8 +272,9 @@ Replace them in the theme editor by choosing images on the slide. No code change
 | `server.js` | HTTP server + URL routing that mirrors Shopify: `/products/<handle>`, `/collections/<handle>` (with `?filter.*`, `?sort_by`, `?page`), `/search`, `/pages/<handle>`, `/cart`. Also emulates Shopify's AJAX APIs the theme uses: `/cart/add`, `/cart/change`, `/cart/update`, `/cart.js`, `/discount/<code>` (FIRST5 = 5%), `/search/suggest`, `/recommendations/products`, and the Section Rendering API (`?section_id=` / `sections`). The cart lives in memory and resets when the server restarts. |
 | `engine.js` | Liquid engine (liquidjs) with Shopify's filters and tags (`image_url`, `money`, `form`, `paginate`, `section(s)`, `metafield_tag`…). Re-reads theme files on every request, so edits show on refresh. |
 | `catalog.js` | Turns `catalog.json` into Shopify-shaped `product` / `collection` objects: variants per size, stock, categories → collections, filters (size, availability, price, print), sorting, search and recommendations. Normalises inconsistent WooCommerce sizes ("s" → "S"). |
-| `catalog.json` | The 42 real products scraped from reeshaya.com: titles, prices, all photos, sizes and stock, categories, descriptions. |
-| `fetch-products.js` | Rebuilds `catalog.json` from the live reeshaya.com shop (`npm run refresh-products`). |
+| `catalog.json` | The 42 real products scraped from the old WordPress reeshaya.com: titles, prices, photo links, sizes and stock, categories, descriptions. reeshaya.com is now on Shopify, so dead photo links are swapped at load time (see `refresh-images.js`). |
+| `fetch-products.js` | Built `catalog.json` from the old WooCommerce reeshaya.com (`npm run refresh-products`). It no longer works now that the domain serves the Shopify store. |
+| `refresh-images.js` / `live-images.json` | Saves the live Shopify store's photo links (`node local-preview/refresh-images.js`); `catalog.js` uses them to replace dead WordPress photo links (matched by file name, then by product handle). Products no longer in the store keep broken photos in the preview. |
 
 Only checkout and payments are not emulated: "Checkout" shows a summary page, because on the live store that step is Shopify's hosted checkout.
 

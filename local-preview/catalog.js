@@ -5,8 +5,23 @@ const path = require('path');
 
 const raw = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalog.json'), 'utf8'));
 
+// Old WordPress photo links → the same photos on the live Shopify store (see refresh-images.js)
+const liveFile = path.join(__dirname, 'live-images.json');
+const LIVE = fs.existsSync(liveFile) ? JSON.parse(fs.readFileSync(liveFile, 'utf8')) : {};
+const photoKey = (u) => decodeURIComponent(String(u).split('?')[0].split('/').pop()).toLowerCase()
+  .replace(/-scaled/g, '').replace(/(\.|_|-)(jpe?g|png|webp)/g, '').replace(/[^a-z0-9]/g, '');
+const LIVE_BY_NAME = new Map();
+Object.values(LIVE).forEach((srcs) => srcs.forEach((s) => LIVE_BY_NAME.set(photoKey(s), s)));
+function livePhoto(src, handle, i) {
+  if (!/\/wp-content\/uploads\//.test(src)) return src;
+  const byName = LIVE_BY_NAME.get(photoKey(src));
+  if (byName) return byName;
+  const same = LIVE[handle];
+  return same && same.length ? same[i % same.length] : src;
+}
+
 let mediaId = 100000;
-const mkImage = (src, alt) => ({ id: mediaId++, src, alt: alt || '', width: 1200, height: 1500, aspect_ratio: 0.8, media_type: 'image' });
+const mkImage =(src, alt) => ({ id: mediaId++, src, alt: alt || '', width: 1200, height: 1500, aspect_ratio: 0.8, media_type: 'image' });
 
 const CATEGORY_TITLES = {
   kurtis: 'Kurtas', 'short-kurti': 'Short kurti', 'long-kurti': 'Long kurti', 'dupatta-set': 'Dupatta sets',
@@ -42,7 +57,7 @@ function normaliseSizes(p) {
 
 const products = raw.map((p, i) => {
   const id = 9000 + i;
-  const media = p.images.map((src) => mkImage(src, p.title));
+  const media = p.images.map((src, n) => mkImage(livePhoto(src, p.handle, n), p.title));
   const norm = normaliseSizes(p);
   const sizes = norm.sizes.length ? norm.sizes : ['Default Title'];
   const single = !norm.sizes.length;

@@ -117,28 +117,32 @@
           "type": "collection",
           "settings": {
             "collection": "dresses",
-            "title": "Dresses"
+            "title": "Dresses",
+            "image_asset": "category-dresses.jpg"
           }
         },
         "c3": {
           "type": "collection",
           "settings": {
             "collection": "co-ord-sets",
-            "title": "Co-ord sets"
+            "title": "Co-ord sets",
+            "image_asset": "category-co-ords.jpg"
           }
         },
         "c4": {
           "type": "collection",
           "settings": {
             "collection": "tops",
-            "title": "Tops & shirts"
+            "title": "Tops & shirts",
+            "image_asset": "category-tops.jpg"
           }
         },
         "c5": {
           "type": "collection",
           "settings": {
             "collection": "minis",
-            "title": "Mini dresses"
+            "title": "Mini dresses",
+            "image_asset": "category-minis.jpg"
           }
         }
       },
