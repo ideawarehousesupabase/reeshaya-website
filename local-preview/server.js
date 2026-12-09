@@ -61,7 +61,7 @@ function cartObject() {
   };
 }
 const itemJson = (x) => ({ id: x.id, variant_id: x.id, key: x.key, quantity: x.quantity, title: x.title, product_title: x.product.title, variant_title: x.variant.title, handle: x.handle, url: x.url, price: x.price, line_price: x.final_line_price, final_line_price: x.final_line_price, image: x.image && x.image.src });
-const cartJson = () => { const c = cartObject(); return { token: 'local-preview', note: c.note, item_count: c.item_count, total_price: c.total_price, items_subtotal_price: c.items_subtotal_price, total_discount: c.total_discount, currency: 'INR', items: c.items.map(itemJson) }; };
+const cartJson = (tried) => { const c = cartObject(); const codes = cartState.discount ? [{ code: cartState.discount, applicable: c.total_discount > 0 }] : []; if (tried && !codes.some((d) => d.code === tried)) codes.push({ code: tried, applicable: false }); return { token: 'local-preview', note: c.note, item_count: c.item_count, total_price: c.total_price, items_subtotal_price: c.items_subtotal_price, total_discount: c.total_discount, discount_codes: codes, currency: 'INR', items: c.items.map(itemJson) }; };
 
 /* ---------------------------------------------------------------- routing → page context */
 const PAGE_TEMPLATES = { 'about-us': 'page.about', about: 'page.about', contact: 'page.contact', faq: 'page.faq', 'track-order': 'page.track-order', wishlist: 'page.wishlist' };
@@ -271,7 +271,15 @@ async function handleCart(req, res, url) {
     if (typeof body.note === 'string') cartState.note = body.note;
     if (body.updates) Object.entries(body.updates).forEach(([vid, q]) => { const l = cartState.lines.find((x) => String(x.variantId) === vid); if (l) l.quantity = parseInt(q, 10) || 0; });
     cartState.lines = cartState.lines.filter((l) => l.quantity > 0);
-    return json(res, 200, await withSections(cartJson()));
+    // Like Shopify: "discount" replaces the cart's codes (comma-separated); unknown codes come back applicable: false
+    let tried = null;
+    if (typeof body.discount === 'string') {
+      const codes = body.discount.split(',').map((c) => c.trim().toUpperCase()).filter(Boolean);
+      const good = codes.find((c) => DISCOUNTS[c]);
+      cartState.discount = good || null;
+      tried = codes.find((c) => !DISCOUNTS[c]) || null;
+    }
+    return json(res, 200, await withSections(cartJson(tried)));
   }
 
   if (p === '/cart/clear') { cartState.lines = []; cartState.discount = null; return isJs ? json(res, 200, cartJson()) : redirect(res, '/cart'); }

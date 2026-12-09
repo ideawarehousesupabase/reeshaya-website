@@ -23,7 +23,8 @@
           "settings": {
             "kicker": "Your dream wardrobe, now on sale!",
             "heading": "Flat <em>10%</em> off",
-            "text": "Timeless elegance, unmissable prices",
+            "text": "On your first order. Timeless elegance, unmissable prices.",
+            "code": "FIRST10",
             "button_label": "Explore collection",
             "button_link": "/collections/sale"
           }
@@ -243,7 +244,7 @@
       "type": "newsletter",
       "settings": {
         "heading": "Join the <em>Reeshaya</em> circle",
-        "text": "<p>Be first to see new prints and restocks — plus 10% off your first order.</p>",
+        "text": "<p>Be first to see new prints and restocks — plus 10% off your first order with code <strong>FIRST10</strong>.</p>",
         "pattern": true,
         "color_scheme": "ivory",
         "padding_top": 96,

@@ -397,13 +397,76 @@
       });
     }
   });
+  /* Discount codes: saved on the Shopify cart via /cart/update.js { discount }, so they show in the
+     bag totals and carry into checkout. Shopify replies with discount_codes [{ code, applicable }]. */
+  var Discount = {
+    current: function () {
+      var box = $('[data-cart-discount]');
+      return box ? $$('[data-discount-code]', box).map(function (t) { return t.dataset.discountCode; }) : [];
+    },
+    say: function (msg, isError) {
+      $$('[data-discount-msg]').forEach(function (m) {
+        m.textContent = msg || '';
+        m.hidden = !msg;
+        m.classList.toggle('discount-msg--error', !!isError);
+      });
+    },
+    send: function (codes) {
+      return fetch(R.cartUpdate + '.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ discount: codes.join(','), sections: Cart.sectionIds(), sections_url: window.location.pathname })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    },
+    apply: function (code, busyEl) {
+      code = String(code || '').trim().toUpperCase();
+      if (!code) return;
+      var codes = Discount.current().filter(function (c) { return c.toUpperCase() !== code; }).concat(code);
+      if (busyEl) busyEl.classList.add('is-loading');
+      Discount.send(codes)
+        .then(function (data) {
+          if (!Array.isArray(data.discount_codes)) throw new Error('no discount_codes');
+          var hit = data.discount_codes.filter(function (d) { return String(d.code).toUpperCase() === code; })[0];
+          if (hit && hit.applicable) {
+            Cart.render(data.sections);
+            Discount.say('Code ' + code + ' applied.');
+            return;
+          }
+          // Shopify keeps codes it can't use on the cart; take this one off again so the bag stays tidy
+          var keep = codes.filter(function (c) { return c !== code; });
+          return Discount.send(keep).then(function (d2) {
+            Cart.render(d2.sections);
+            Discount.say('Code ' + code + " can't be used on this bag. Check the code, or it may be for first orders only.", true);
+          });
+        })
+        .catch(function () {
+          // Fallback: Shopify's discount link also saves the code on the cart
+          window.location.href = root + '/discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(R.cart);
+        })
+        .finally(function () { if (busyEl) busyEl.classList.remove('is-loading'); });
+    },
+    remove: function (code) {
+      var keep = Discount.current().filter(function (c) { return c !== code; });
+      Discount.send(keep)
+        .then(function (data) { Cart.render(data.sections); Discount.say('Code ' + code + ' removed.'); })
+        .catch(function () { toast(S.error); });
+    }
+  };
+
   document.addEventListener('submit', function (e) {
     var form = e.target.closest('form[data-discount-form]');
     if (!form) return;
     e.preventDefault();
-    var code = ($('input', form).value || '').trim();
-    if (!code) return;
-    window.location.href = root + '/discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(R.cart);
+    Discount.apply($('input', form).value, $('button', form));
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-discount-apply]');
+    if (a) { e.preventDefault(); Discount.apply(a.dataset.discountApply, a); return; }
+    var x = e.target.closest('[data-discount-remove]');
+    if (x) { e.preventDefault(); Discount.remove(x.dataset.discountRemove); }
   });
 
   /* ---------------------------------------------------------------------

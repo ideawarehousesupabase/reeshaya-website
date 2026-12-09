@@ -46,13 +46,13 @@ config/settings_data.json    ← the saved values of those settings
 | **Navigation bar** + dropdowns | `sections/header.liquid` (`<nav class="nav">`) | `.nav` (`:270`, rust orange = theme accent colour, cream text), `.drop` (`:280`) | CSS hover; no JS | **Admin → Navigation → Main menu** (current items: New in, Kurtas ▾, Dresses, Co-ord sets, Tops ▾ (Short tops, Shirts), Bottoms ▾, Our story, Blouses) |
 | Mobile menu drawer | `sections/header.liquid` (`#MenuDrawer`) | `.mnav` (`:301`), drawers section 7 (`:314`) | `Drawer` (`:38`), opened by `[data-open]` (`:61`) | Main menu + Store contact settings |
 | **Back button** ("‹ Back" pill under the header, on every page except the homepage) | `layout/theme.liquid` (`.backbar`, `data-back`) | `.back-btn` (end of `base.css`) | `initBack()` in `theme.js`: goes to the previous page on this site, or to the homepage if the visitor came from elsewhere | — |
-| Search panel + live suggestions | `sections/header.liquid` (`#SearchDrawer`), `sections/predictive-search.liquid` | `.search-panel` (`:347`), `.predictive` (`:356`) | `initSearch()` (`:618`) | Shopify Predictive Search API |
-| Slide-out **bag (cart drawer)** | `sections/cart-drawer.liquid`, `snippets/cart-item.liquid`, `snippets/free-shipping.liquid` | Section 23 Cart (`:910`), `.ship-bar` (`:927`) | `Cart` object (`:249`): add/change/render via Section Rendering API | Shopify cart; threshold in Theme settings → Cart |
+| Search panel + live suggestions | `sections/header.liquid` (`#SearchDrawer`), `sections/predictive-search.liquid` | `.search-panel` (`:347`), `.predictive` (`:356`) | `initSearch()` (`:681`) | Shopify Predictive Search API |
+| Slide-out **bag (cart drawer)** | `sections/cart-drawer.liquid`, `snippets/cart-item.liquid`, `snippets/free-shipping.liquid`, `snippets/cart-discount.liquid` (discount code box + "First order? Use code FIRST10" hint) | Section 23 Cart (`:910`), `.ship-bar` (`:927`) | `Cart` object (`:249`): add/change/render via Section Rendering API | Shopify cart; threshold, discount box on/off, first-order code and hint text in Theme settings → Cart |
 | Toast messages ("Saved to wishlist") | `layout/theme.liquid` (`[data-toast]`) | `.toast` (`:339`) | `toast()` (`:26`) | — |
-| Image zoom lightbox | `layout/theme.liquid` (`#Lightbox`) | `.lightbox` (`:341`) | `[data-zoom]` handler (`:570`) | — |
+| Image zoom lightbox | `layout/theme.liquid` (`#Lightbox`) | `.lightbox` (`:341`) | `[data-zoom]` handler (`:633`) | — |
 | **Footer**: brand, menus, contact, newsletter, policies, payment icons | `sections/footer.liquid`, `snippets/social-links.liquid` | Section 19 (`:678`); block-print border `.band` (`:126`) | — | `sections/footer-group.json`; Footer menu in Admin; contact in Theme settings → Contact (address is just "Vashi, Navi Mumbai"; Hours is empty, so the timing line is hidden here and on the contact page) |
-| Oversized footer wordmark (currently **off**) | `sections/footer.liquid` (`.footer__mark`) | `.footer__mark` (`:1095`) | — | Footer setting "Show oversized wordmark" |
-| Fade-in on scroll | `class="reveal"` on sections | Section 28 Reveal (`:1193`) | `initReveal()` (`:736`) | Theme settings → Layout → animations |
+| Oversized footer wordmark (currently **off**) | `sections/footer.liquid` (`.footer__mark`) | `.footer__mark` (`:1111`) | — | Footer setting "Show oversized wordmark" |
+| Fade-in on scroll | `class="reveal"` on sections | Section 28 Reveal (`:1207`) | `initReveal()` (`:799`) | Theme settings → Layout → animations |
 
 ---
 
@@ -64,12 +64,12 @@ Order and default text: **`templates/index.json`**. Each row below is one entry 
 |---|---|---|---|---|---|
 | 1 | **Hero carousel**, 3 slides, auto-rotates every 2s (waits ~4s after mouse movement or a tap, then carries on) | `hero` | `sections/hero.liquid` | Section 9 Hero (`:379`), collage (`:420`), Sale + Story slides (section 27c, `:1052`) | `initHero()` (`:152`) |
 | 1a | ↳ Slide 1: "Slow prints for sunlit days" (arch photo, print close-up, badge, highlights) | block `slide-1` | `hero.liquid:89` (`slide` block) | `:374`–`:466` | — |
-| 1b | ↳ Slide 2: **Sale** ("Flat 10% off", photo, fabric swatches) | block `sale` | `hero.liquid:35` | `/* Sale slide */` (`:1112`) | — |
-| 1c | ↳ Slide 3: **Our Story** collage | block `story` | `hero.liquid:65` | `/* Our Story slide */` (`:1155`) | — |
+| 1b | ↳ Slide 2: **Sale** ("Flat 10% off" on the first order, code FIRST10, photo, fabric swatches) | block `sale` | `hero.liquid:35` | `/* Sale slide */` (`:1126`) | — |
+| 1c | ↳ Slide 3: **Our Story** collage | block `story` | `hero.liquid:65` | `/* Our Story slide */` (`:1169`) | — |
 | 1d | ↳ Slide dots | — | `hero.liquid:183` (`.hero__nav`) | `.hero__dot` (`:477`) | dot clicks in `initHero()` |
-| 1e | Muted pink-orange scrolling **ribbon** ("Hand block printed • Pure breathable cotton • …"), large size, right under the hero | `ribbon` | `sections/ticker.liquid` (colour scheme "blush", size "Large") | `.ticker` (`:1045`), `.ticker--large`, `.scheme-blush` (`:41`) | CSS animation only |
+| 1e | Muted pink-orange scrolling **ribbon** ("Hand block printed • Pure breathable cotton • …"), large size, right under the hero | `ribbon` | `sections/ticker.liquid` (colour scheme "blush", size "Large") | `.ticker` (`:1059`), `.ticker--large`, `.scheme-blush` (`:41`) | CSS animation only |
 | 2 | "A collection for every chapter": arch category tiles (every tile uses a bundled photo: `category-kurtas.jpg`, `category-dresses.jpg`, `category-co-ords.jpg`, `category-tops.jpg`, `category-minis.jpg`; clear a tile's "Bundled photo file" to fall back to the collection image or its first product photo) | `categories` | `sections/collection-list.liquid` (block setting "Bundled photo file") | Section 11 (`:494`) | — |
-| 3 | "Shop by print": round fabric covers (Ikkat, Kalamkari, Bagru, Dabu, Vanaspati), each opening that print's page (section 4a), plus the plain "— Love a fabric?…" line (section setting "Customise line") | `prints` | `sections/print-swatches.liquid` (section `id="prints"`; each block links to collection `ikkat`, `kalamkari`, `bagru`, `dabu`, `vanaspati`) | `.prints` (`:1055`), `.prints__custom` (dash + italic line) | — |
+| 3 | "Shop by print": round fabric covers (Ikkat, Kalamkari, Bagru, Dabu, Vanaspati), each opening that print's page (section 4a), plus the plain "— Love a fabric?…" line (section setting "Customise line") | `prints` | `sections/print-swatches.liquid` (section `id="prints"`; each block links to collection `ikkat`, `kalamkari`, `bagru`, `dabu`, `vanaspati`) | `.prints` (`:1071`), `.prints__custom` (dash + italic line) | — |
 | 4 | "Every print, pressed by hand": craft story with 4 steps | `craft` | `sections/image-with-text.liquid` | Section 13 (`:585`) | — |
 | 5 | "Clothes that feel like home" on **olive** | `statement` | `sections/rich-text.liquid` (`color_scheme: olive`) | Section 16 (`:653`), `.scheme-olive` | — |
 | 6 | Promise strip (block printed · cotton · 24–48h · exchange) | `promises` | `sections/usp-bar.liquid` | Section 10 (`:481`) | — |
@@ -93,10 +93,10 @@ Template: `templates/collection.json`. Main section: **`sections/main-collection
 |---|---|---|---|
 | Banner (title, breadcrumb, description, optional image) | top of `main-collection.liquid` | `.coll-banner` (`:722`), `.page-head` (`:717`), `.crumbs` (`:714`) | — |
 | Sub-category chips (e.g. Kurtas → Short / Long) | `main-collection.liquid` (uses the Main menu) | `.coll-chips` (`:727`) | — |
-| Toolbar: count, Filter button (mobile), Sort | `main-collection.liquid` `.toolbar` | `.toolbar` (`:731`) | sort change → `initFacets()` (`:646`) |
-| **Filters sidebar** (Availability, Size, Price, Print): right-hand column on desktop, slide-in drawer from the right on mobile | `main-collection.liquid` `#FacetDrawer` | `.facet*` (`:757`); sidebar sits on the **right** via `.coll-layout--filters` (`:741`) | `initFacets()` (`:646`): auto-apply on change |
+| Toolbar: count, Filter button (mobile), Sort | `main-collection.liquid` `.toolbar` | `.toolbar` (`:731`) | sort change → `initFacets()` (`:709`) |
+| **Filters sidebar** (Availability, Size, Price, Print): right-hand column on desktop, slide-in drawer from the right on mobile | `main-collection.liquid` `#FacetDrawer` | `.facet*` (`:757`); sidebar sits on the **right** via `.coll-layout--filters` (`:741`) | `initFacets()` (`:709`): auto-apply on change |
 | Active filter chips + "Clear all" | `main-collection.liquid` `.active-filters` | `.active-filters` (`:781`) | — |
-| Product grid | `main-collection.liquid` → `snippets/product-card.liquid` | `.grid` (`:512`), `.card` (`:530`) | quick add (`:364`), wishlist (`:720`) |
+| Product grid | `main-collection.liquid` → `snippets/product-card.liquid` | `.grid` (`:512`), `.card` (`:530`) | quick add (`:364`), wishlist (`:783`) |
 | Pagination | `snippets/pagination.liquid` | `.pagination` (`:789`) | — |
 | Empty state: a collection with no products (e.g. **Blouses**) shows "Coming soon" and hides the toolbar and filters; with filters applied it shows "No pieces match" | `main-collection.liquid` | `.empty` (`:785`), `.empty__soon` | — |
 
@@ -120,7 +120,7 @@ Template: **`templates/collection.blouses.json`**. In Shopify Admin → Collecti
 | UI part | Where in Liquid | CSS | JS |
 |---|---|---|---|
 | Empty state "Readymade blouses, coming soon" + "Get yours customised" button (jumps to `#custom-blouses`) | `main-collection.liquid`, section settings under "When the collection is empty" (heading, text, button label, button link; other collections keep "Coming soon" / "Shop all") | `.empty`, `.empty__soon` | — |
-| "Your blouse, made to measure": arch-topped cards (Choose our fabric · Or bring your own cloth · Aari work · Readymade blouses with a "Coming soon" badge), "Customise on WhatsApp" (pre-filled message, number from Theme settings → Contact), "Browse our prints" (`/#prints`) and a small note | `sections/service-cards.liquid` (reusable: blocks "Card" = icon, title, text, badge) | `.svc` (`:1237`), `.svc__card`, `.svc__badge`, `.svc__actions` | — |
+| "Your blouse, made to measure": arch-topped cards (Choose our fabric · Or bring your own cloth · Aari work · Readymade blouses with a "Coming soon" badge), "Customise on WhatsApp" (pre-filled message, number from Theme settings → Contact), "Browse our prints" (`/#prints`) and a small note | `sections/service-cards.liquid` (reusable: blocks "Card" = icon, title, text, badge) | `.svc` (`:1253`), `.svc__card`, `.svc__badge`, `.svc__actions` | — |
 | Promise strip (Hand block printed · Made to measure · Aari work · Pure cotton) | `usp-bar` in the same template | `.usp` | — |
 
 ---
@@ -131,10 +131,10 @@ Template: `templates/product.json` sets the block order. Main section: **`sectio
 
 | UI part | `main-product.liquid` | CSS | JS |
 |---|---|---|---|
-| Image gallery (swipe on mobile, grid on desktop, zoom) | top of file, `.gallery` | `.gallery` (`:805`) | `initGallery()` (`:535`), zoom (`:570`) |
+| Image gallery (swipe on mobile, grid on desktop, zoom) | top of file, `.gallery` | `.gallery` (`:805`) | `initGallery()` (`:598`), zoom (`:633`) |
 | Breadcrumbs | `:61` `breadcrumbs` | `.crumbs` | — |
 | Title / price / tax line | `:72` `title`, `:75` `price` → `snippets/price.liquid` | `.product__title`, `.price` (`:578`) | price updates on variant change |
-| Stock status ("In stock", "Only 3 left") | `:90` `stock` | `.stock` (`:856`) | `initProduct()` (`:412`) |
+| Stock status ("In stock", "Only 3 left") | `:90` `stock` | `.stock` (`:856`) | `initProduct()` (`:475`) |
 | **Size / colour selector** | `:100` `variant_picker` | `.opt` (`:838`), `.pill` (`:844`) | `initProduct()`: finds the variant, updates URL, price, button, image |
 | Size guide link + drawer | `:161` `size_guide` + drawer near end of file | `.size-table` (`:897`) | `Drawer` |
 | Quantity, **Add to bag**, **Buy it now**, wishlist | `:168` `buy_buttons` | `.qty` (`:217`), `.buy` (`:861`) | submit handler (`:347`) → `Cart.add()` |
@@ -143,7 +143,7 @@ Template: `templates/product.json` sets the block order. Main section: **`sectio
 | Share | `:248` `share` | `.share` | `[data-share]` in `initProduct()` |
 | Sticky "Add to bag" bar (mobile) | bottom of file, `.sticky-atc` | `.sticky-atc` (`:902`) | `initProduct()` |
 | Variant data for JS | `<script data-product-json>` at end of file | — | read by `initProduct()` |
-| "You may also love" | `sections/product-recommendations.liquid` | Section 12 | `initRecommendations()` (`:590`) |
+| "You may also love" | `sections/product-recommendations.liquid` | Section 12 | `initRecommendations()` (`:653`) |
 | Promise strip below | `sections/usp-bar.liquid` | Section 10 | — |
 
 ---
@@ -153,8 +153,9 @@ Template: `templates/product.json` sets the block order. Main section: **`sectio
 | UI part | Files | CSS | JS |
 |---|---|---|---|
 | Slide-out bag | `sections/cart-drawer.liquid` | Section 23 (`:910`) | `Cart` (`:249`) |
-| Cart page (`/cart`) | `templates/cart.json` → `sections/main-cart.liquid` | `.cart-summary` (`:945`), `.totals` (`:935`) | qty buttons (`:378`), qty input (`:385`), order note, discount form (`:401`) |
+| Cart page (`/cart`) | `templates/cart.json` → `sections/main-cart.liquid`, `snippets/cart-discount.liquid` | `.cart-summary` (`:945`), `.totals` (`:935`) | qty buttons (`:378`), qty input (`:385`), order note, `Discount` object (`:402`): applies / removes codes on the Shopify cart via `/cart/update.js` `{ discount }`, reads back `discount_codes[].applicable`, rejects codes Shopify can't use, falls back to the `/discount/<code>` link |
 | One cart line (image, size, qty, remove) | `snippets/cart-item.liquid` | `.citem` (`:911`) | `Cart.change()` |
+| Discount code box (cart page + bag drawer) | `snippets/cart-discount.liquid` | `.cart-discount`, `.discount-tag`, `.discount-hint` (`:963`) | `Discount` (`:402`) |
 | Free-shipping progress bar | `snippets/free-shipping.liquid` | `.ship-bar` (`:927`) | re-rendered with the cart |
 | "Pair it with" upsell under the cart page | `sections/featured-collection.liquid` (in `cart.json`) | Section 12 | `initCarousels()` |
 | Checkout, payment | **Shopify hosted checkout**, not part of the theme | — | — |
@@ -166,14 +167,14 @@ Template: `templates/product.json` sets the block order. Main section: **`sectio
 | Page (URL) | Template | Section(s) | CSS |
 |---|---|---|---|
 | About / Our story (`/pages/about-us`) | `templates/page.about.json` | `hero` (intro photo = bundled `about-hero.jpg` via the slide setting "Bundled photo file"), `image-with-text` ("A craft from Rajasthan": picture style "Collage" = six photos set as window panes inside the arch, `.iwt__collage` `:609`), `usp-bar`, `rich-text`, `newsletter` | as on the homepage |
-| Contact (`/pages/contact`) | `templates/page.contact.json` | `main-page`, `contact-form` | Section 24 `.info-card` (`:960`), `.field` (`:192`) |
-| FAQ (`/pages/faq`) | `templates/page.faq.json` | `faq` (Q&As are blocks in the JSON) | `.faq` (`:966`), `.acc` |
-| Track order (`/pages/track-order`) | `templates/page.track-order.json` | `track-order` | `.track` (`:972`), `.timeline` (`:978`) |
+| Contact (`/pages/contact`) | `templates/page.contact.json` | `main-page`, `contact-form` | Section 24 `.info-card` (`:974`), `.field` (`:192`) |
+| FAQ (`/pages/faq`) | `templates/page.faq.json` | `faq` (Q&As are blocks in the JSON) | `.faq` (`:980`), `.acc` |
+| Track order (`/pages/track-order`) | `templates/page.track-order.json` | `track-order` | `.track` (`:986`), `.timeline` (`:992`) |
 | Wishlist (`/pages/wishlist`) | `templates/page.wishlist.json` | `main-wishlist` (+ `wishlist-card` rendered per item) | Section 12 cards |
 | Generic page | `templates/page.json` | `main-page` | `.page-head`, `.rte` |
 | All collections (`/collections`) | `templates/list-collections.json` | `main-list-collections` | Section 11 arches |
 | Search results (`/search`) | `templates/search.json` | `main-search` | Section 12 |
-| Blog / article | `templates/blog.json`, `templates/article.json` | `main-blog`, `main-article` | Section 26 (`:1027`) |
+| Blog / article | `templates/blog.json`, `templates/article.json` | `main-blog`, `main-article` | Section 26 (`:1041`) |
 | 404 | `templates/404.json` | `main-404` | `.empty` |
 | Password (pre-launch) | `templates/password.json` + `layout/password.liquid` | `main-password` | Section 27 |
 | Gift card | `templates/gift_card.liquid` (standalone) | — | Section 27 |
@@ -195,7 +196,7 @@ All live under `templates/customers/*.json`, each pointing to one section.
 | Addresses | `sections/main-addresses.liquid` + `snippets/address-fields.liquid` | uses Shopify's `shopify_common.js` for country/state |
 | Activate account / reset password | `sections/main-activate-account.liquid`, `sections/main-reset-password.liquid` | |
 
-CSS: Section 25 Account (`:989`). If the store switches to Shopify's *new customer accounts*, Shopify hosts these pages itself and these templates go unused.
+CSS: Section 25 Account (`:1003`). If the store switches to Shopify's *new customer accounts*, Shopify hosts these pages itself and these templates go unused.
 
 ---
 

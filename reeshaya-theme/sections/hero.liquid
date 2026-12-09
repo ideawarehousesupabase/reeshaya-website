@@ -43,7 +43,7 @@
             <span class="sale__rule" aria-hidden="true"></span>
             {%- if block.settings.heading != blank -%}<h2 class="sale__headline">{{ block.settings.heading }}</h2>{%- endif -%}
             {%- if block.settings.text != blank -%}<p class="sale__sub">{{ block.settings.text }}</p>{%- endif -%}
-            {%- if block.settings.code != blank -%}<p class="sale__code">Use code <strong>{{ block.settings.code }}</strong> at checkout</p>{%- endif -%}
+            {%- if block.settings.code != blank -%}<p class="sale__code">Use code <strong>{{ block.settings.code }}</strong> in your bag or at checkout</p>{%- endif -%}
             {%- if block.settings.button_label != blank -%}
               <a href="{{ block.settings.button_link | default: routes.all_products_collection_url }}" class="btn sale__btn">{{ block.settings.button_label }} {% render 'icon', icon: 'arrow-right' %}</a>
             {%- endif -%}

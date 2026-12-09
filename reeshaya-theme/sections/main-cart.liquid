@@ -22,18 +22,7 @@
           <h2>Summary</h2>
 
           {%- if section.settings.show_discount and settings.cart_show_discount -%}
-            {%- if cart.discount_applications.size > 0 -%}
-              <div class="discount-tags">
-                {%- for app in cart.discount_applications -%}
-                  <span class="discount-tag">{% render 'icon', icon: 'sparkle' %}{{ app.title }}</span>
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
-            <form class="inline-form" data-discount-form>
-              <label for="CartDiscount" class="visually-hidden">Discount code</label>
-              <input id="CartDiscount" class="input" type="text" name="discount" placeholder="Discount code" autocomplete="off">
-              <button type="submit">Apply</button>
-            </form>
+            {%- render 'cart-discount', id: 'page' -%}
           {%- endif -%}
 
           <form action="{{ routes.cart_url }}" method="post" id="CartForm" novalidate>

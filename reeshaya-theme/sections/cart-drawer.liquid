@@ -17,6 +17,9 @@
         </div>
 
         <div class="drawer__foot">
+          {%- if settings.cart_show_discount -%}
+            {%- render 'cart-discount', id: 'drawer' -%}
+          {%- endif -%}
           <div class="totals">
             {%- for discount in cart.cart_level_discount_applications -%}
               <div class="totals__row totals__row--discount">
@@ -29,7 +32,7 @@
           </div>
           <p class="totals__note">
             {%- if cart.taxes_included -%}Inclusive of all taxes.{%- else -%}Taxes calculated at checkout.{%- endif %}
-            Shipping and discount codes are applied at checkout.
+            Shipping is calculated at checkout.
           </p>
           <form action="{{ routes.cart_url }}" method="post" id="CartDrawerCheckout">
             <button type="submit" name="checkout" class="btn btn--block">
