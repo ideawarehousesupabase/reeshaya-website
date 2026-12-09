@@ -12,7 +12,7 @@ This file maps every visible part of the Reeshaya website to the code that build
 
 ```
 layout/theme.liquid              ← the <html> shell on every page: <head>, fonts, CSS/JS, header group, main, footer group, cart drawer
- ├─ sections/header-group.json   ← which sections sit at the top of every page (ribbon → announcement → header)
+ ├─ sections/header-group.json   ← which sections sit at the top of every page (announcement → header)
  ├─ templates/<page>.json        ← which sections make up that page, in what order, with what default text
  │    └─ sections/<name>.liquid  ← the HTML for one section + its {% schema %} (settings shown in the Shopify theme editor)
  │         └─ snippets/<name>.liquid   ← reusable pieces (product card, price, icons…)
@@ -40,7 +40,6 @@ config/settings_data.json    ← the saved values of those settings
 |---|---|---|---|---|
 | Page shell, `<head>`, SEO tags, fonts | `layout/theme.liquid`, `snippets/meta-tags.liquid`, `snippets/theme-fonts.liquid` | — | `window.theme` config in `layout/theme.liquid` | Theme settings → Typography |
 | Colour/font/size tokens (CSS variables) | `snippets/css-variables.liquid` | `:root` + colour schemes `.scheme-*` (`:36`) | — | Theme settings → Colours / Typography / Layout |
-| Muted pink-orange scrolling **ribbon** (top-most strip) | `sections/ticker.liquid` (colour scheme "blush") | `.ticker` (`:997`, section 27b), `.scheme-blush` (`:41`) | CSS animation only | `sections/header-group.json` → `ribbon` |
 | **Announcement bar** ("10% off your first order · code FIRST10") | `sections/announcement-bar.liquid` | Section 6 (`:228`) | `initAnnouncement()` (`:108`): arrows, swipe on phones, pauses on hover | `sections/header-group.json` → `announcement` |
 | **Header**: logo, search/account/wishlist/bag icons | `sections/header.liquid` | Section 6: `.site-header` (`:247`), `.logo` | `initHeader()` (`:92`): sticky shadow, `--header-h` | `header-group.json` → `header`; logo in Theme settings |
 | **Brand logo** (Reeshaya logo artwork: dress + R + "eeshaya") in header, mobile menu, footer, password page, gift card | `snippets/brand-mark.liquid` (rendered by `header.liquid`, `footer.liquid`, `main-password.liquid`, `templates/gift_card.liquid`); images `assets/logo-reeshaya.png` (on light backgrounds) and `assets/logo-reeshaya-light.png` (footer) | `.brand` (`:687`), `.brand__img` | — | Theme settings → Logo & favicon: "Use the Reeshaya logo artwork". An uploaded logo image (Theme settings → Logo, or Header → Logo override) replaces it in the header |
@@ -53,7 +52,7 @@ config/settings_data.json    ← the saved values of those settings
 | Image zoom lightbox | `layout/theme.liquid` (`#Lightbox`) | `.lightbox` (`:341`) | `[data-zoom]` handler (`:570`) | — |
 | **Footer**: brand, menus, contact, newsletter, policies, payment icons | `sections/footer.liquid`, `snippets/social-links.liquid` | Section 19 (`:678`); block-print border `.band` (`:126`) | — | `sections/footer-group.json`; Footer menu in Admin; contact in Theme settings → Contact (address is just "Vashi, Navi Mumbai"; Hours is empty, so the timing line is hidden here and on the contact page) |
 | Oversized footer wordmark (currently **off**) | `sections/footer.liquid` (`.footer__mark`) | `.footer__mark` (`:1095`) | — | Footer setting "Show oversized wordmark" |
-| Fade-in on scroll | `class="reveal"` on sections | Section 28 Reveal (`:1191`) | `initReveal()` (`:736`) | Theme settings → Layout → animations |
+| Fade-in on scroll | `class="reveal"` on sections | Section 28 Reveal (`:1193`) | `initReveal()` (`:736`) | Theme settings → Layout → animations |
 
 ---
 
@@ -65,9 +64,10 @@ Order and default text: **`templates/index.json`**. Each row below is one entry 
 |---|---|---|---|---|---|
 | 1 | **Hero carousel**, 3 slides, auto-rotates every 2s (waits ~4s after mouse movement or a tap, then carries on) | `hero` | `sections/hero.liquid` | Section 9 Hero (`:379`), collage (`:420`), Sale + Story slides (section 27c, `:1052`) | `initHero()` (`:152`) |
 | 1a | ↳ Slide 1: "Slow prints for sunlit days" (arch photo, print close-up, badge, highlights) | block `slide-1` | `hero.liquid:89` (`slide` block) | `:374`–`:466` | — |
-| 1b | ↳ Slide 2: **Sale** ("Flat 10% off", photo, fabric swatches) | block `sale` | `hero.liquid:35` | `/* Sale slide */` (`:1110`) | — |
-| 1c | ↳ Slide 3: **Our Story** collage | block `story` | `hero.liquid:65` | `/* Our Story slide */` (`:1153`) | — |
+| 1b | ↳ Slide 2: **Sale** ("Flat 10% off", photo, fabric swatches) | block `sale` | `hero.liquid:35` | `/* Sale slide */` (`:1112`) | — |
+| 1c | ↳ Slide 3: **Our Story** collage | block `story` | `hero.liquid:65` | `/* Our Story slide */` (`:1155`) | — |
 | 1d | ↳ Slide dots | — | `hero.liquid:183` (`.hero__nav`) | `.hero__dot` (`:477`) | dot clicks in `initHero()` |
+| 1e | Muted pink-orange scrolling **ribbon** ("Hand block printed • Pure breathable cotton • …"), large size, right under the hero | `ribbon` | `sections/ticker.liquid` (colour scheme "blush", size "Large") | `.ticker` (`:1045`), `.ticker--large`, `.scheme-blush` (`:41`) | CSS animation only |
 | 2 | "A collection for every chapter": arch category tiles (Kurtas uses the bundled photo `category-kurtas.jpg`; the others show each collection's first product photo) | `categories` | `sections/collection-list.liquid` (block setting "Bundled photo file") | Section 11 (`:494`) | — |
 | 3 | "Shop by print": round fabric covers (Ikkat, Kalamkari, Bagru, Dabu, Vanaspati), each opening that print's page (section 4a), plus the plain "— Love a fabric?…" line (section setting "Customise line") | `prints` | `sections/print-swatches.liquid` (section `id="prints"`; each block links to collection `ikkat`, `kalamkari`, `bagru`, `dabu`, `vanaspati`) | `.prints` (`:1055`), `.prints__custom` (dash + italic line) | — |
 | 4 | "Every print, pressed by hand": craft story with 4 steps | `craft` | `sections/image-with-text.liquid` | Section 13 (`:585`) | — |
@@ -285,7 +285,7 @@ Only checkout and payments are not emulated: "Checkout" shows a summary page, be
 | Change hero text, photos or slide speed | Theme editor → Hero (or `templates/index.json` → `hero`) |
 | Change the sale offer ("Flat 10% off", button link) | Theme editor → Hero → "Sale / offer slide" block |
 | Change the logo | Upload a logo image in Theme settings → Logo, or replace `assets/logo-reeshaya.png` / `logo-reeshaya-light.png` (keep transparent backgrounds) |
-| Edit the scrolling ribbon or announcement text | Theme editor → Header group, or `sections/header-group.json` |
+| Edit the scrolling ribbon or announcement text | Ribbon: Theme editor → Home page → "Scrolling text band" (`templates/index.json` → `ribbon`). Announcement: Theme editor → Header group (`sections/header-group.json`) |
 | Add or rename menu items | Shopify Admin → Navigation (not code) |
 | Reorder or remove homepage sections | Theme editor (drag), or the `order` array in `templates/index.json` |
 | Change colours site-wide | Theme settings → Colours |

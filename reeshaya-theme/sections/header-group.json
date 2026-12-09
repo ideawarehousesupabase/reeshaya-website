@@ -2,52 +2,6 @@
   "type": "header",
   "name": "Header group",
   "sections": {
-    "ribbon": {
-      "type": "ticker",
-      "blocks": {
-        "t1": {
-          "type": "item",
-          "settings": {
-            "text": "Hand block printed"
-          }
-        },
-        "t2": {
-          "type": "item",
-          "settings": {
-            "text": "Pure breathable cotton"
-          }
-        },
-        "t3": {
-          "type": "item",
-          "settings": {
-            "text": "Made with artisans in Jaipur"
-          }
-        },
-        "t4": {
-          "type": "item",
-          "settings": {
-            "text": "Ships in 24–48 hours"
-          }
-        },
-        "t5": {
-          "type": "item",
-          "settings": {
-            "text": "Designed for every woman"
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5"
-      ],
-      "settings": {
-        "color_scheme": "blush",
-        "speed": 45
-      }
-    },
     "announcement": {
       "type": "announcement-bar",
       "blocks": {
@@ -90,7 +44,6 @@
     }
   },
   "order": [
-    "ribbon",
     "announcement",
     "header"
   ]

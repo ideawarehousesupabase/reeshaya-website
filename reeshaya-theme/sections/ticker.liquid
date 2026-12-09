@@ -2,7 +2,7 @@
   Slow scrolling text band. Content is duplicated once for a seamless loop;
   the duplicate is hidden from screen readers. Stops for reduced-motion users.
 {%- endcomment -%}
-<div class="ticker scheme-{{ section.settings.color_scheme }}" style="--ticker-speed: {{ section.settings.speed }}s;" role="region" aria-label="Brand highlights">
+<div class="ticker ticker--{{ section.settings.size | default: 'small' }} scheme-{{ section.settings.color_scheme }}" style="--ticker-speed: {{ section.settings.speed }}s;" role="region" aria-label="Brand highlights">
   <div class="ticker__track">
     {%- for i in (1..2) -%}
       <div class="ticker__group"{% if i == 2 %} aria-hidden="true"{% endif %}>
@@ -30,6 +30,11 @@
         { "value": "terracotta", "label": "Terracotta" }, { "value": "blush", "label": "Muted pink-orange" }, { "value": "olive", "label": "Olive" }
       ],
       "default": "terracotta"
+    },
+    {
+      "type": "select", "id": "size", "label": "Size",
+      "options": [{ "value": "small", "label": "Slim (top of page)" }, { "value": "large", "label": "Large (between homepage sections)" }],
+      "default": "small"
     },
     { "type": "range", "id": "speed", "label": "Loop duration (slower = higher)", "min": 20, "max": 90, "step": 5, "unit": "s", "default": 45 }
   ],
